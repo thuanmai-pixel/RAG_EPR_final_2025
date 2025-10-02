@@ -882,11 +882,11 @@ def not_found(error):
 def internal_error(error):
     return jsonify({'error': 'Internal server error'}), 500
 
+# Initialize system when module loads (works with both Gunicorn and direct run)
+if not initialize_system():
+    logger.error("Failed to initialize system. Exiting.")
+    exit(1)
+
 if __name__ == '__main__':
-    # Initialize the system
-    if initialize_system():
-        logger.info("Starting Flask application...")
-        app.run(host='0.0.0.0', port=int(os.environ.get('PORT', 5000)), debug=False)
-    else:
-        logger.error("Failed to initialize system. Exiting.")
-        exit(1)
+    logger.info("Starting Flask application...")
+    app.run(host='0.0.0.0', port=int(os.environ.get('PORT', 5000)), debug=False)
